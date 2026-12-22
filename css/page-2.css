@@ -1,4 +1,4 @@
-/* Архивная копия стилей /1/ для страницы /2/. Правки /1/ этот файл не меняют.
+/* Стили только для /2/. Скопированы с page-2.css и не подключаются на /2/.
    Портрет на десктопе растворяется в собственном студийном чёрном (#0a0a0d). */
 
 .page-2 {
@@ -235,4 +235,77 @@
   border-radius: 50%;
   background: var(--red);
   vertical-align: 0.12em;
+}
+
+/* Три карточки партнёров: ровная сетка после удаления ПАУК. */
+.page-2 .cards--3 { grid-template-columns: repeat(3, 1fr); }
+@media (max-width: 900px) {
+  .page-2 .cards--3 { grid-template-columns: 1fr; }
+}
+
+/* Два овальных бейджа в блоке АКБИ: перенос на узком экране. */
+.page-2 .badge-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+  margin: 6px 0 18px;
+}
+.page-2 .badge-row .badge { margin: 0; }
+
+/* Овалы «Личные достижения» / «Достижения учеников» — как теги «Сборы» и «Поездки». */
+.page-2 .about__text .achievements {
+  margin: 0;
+  display: grid;
+  gap: 10px;
+}
+.page-2 .about__text .achievements .event__tag {
+  margin: 6px 0 2px;
+  justify-self: start;
+}
+.page-2 .about__text .achievements .event__tag:first-child {
+  margin-top: 0;
+}
+.page-2 .about__text .achievements ul {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+
+
+/* Кнопка «Записаться на пробное занятие» — по центру блока залов. */
+.page-2 .halls {
+  display: flex;
+  flex-direction: column;
+}
+.page-2 .halls > .btn {
+  align-self: center;
+  width: auto;
+}
+
+/* ПК: слабее красный градиент у карточки «Кайши», чтобы кнопка лучше читалась. Мобильную не меняем. */
+@media (min-width: 901px) {
+  .page-2 .event--main {
+    background: linear-gradient(120deg, rgba(138, 4, 6, .22), rgba(255, 255, 255, .03) 55%);
+    border-color: rgba(240, 7, 11, .28);
+  }
+}
+
+/* Фото «Обо мне»: края уже сведены к #000 в самом файле — без рамки и скруглений. */
+.page-2 .about__photo--fade img {
+  border: none;
+  border-radius: 0;
+  aspect-ratio: auto;
+  object-fit: contain;
+  width: auto;
+  max-width: 100%;
+  max-height: calc(100vh - var(--header-h) - 60px);
+  margin: 0 auto;
+  display: block;
+}
+@media (max-width: 900px) {
+  .page-2 .about__photo--fade img { width: min(340px, 78%); max-height: none; aspect-ratio: auto; }
 }
